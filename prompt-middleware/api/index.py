@@ -111,7 +111,7 @@ def index():
 @app.route('/api/prompt', methods=['POST'])
 def receivePrompt():
     """Receive a new prompt from the middleware."""
-    data = request.get_json()
+    data = request.get_json() or {}
     prompt_text = data.get('prompt', '')
     
     prompt_id = len(prompts_store) + 1
@@ -144,7 +144,7 @@ def getPrompt(prompt_id):
 @app.route('/api/prompt/<int:prompt_id>', methods=['PUT'])
 def modifyPrompt(prompt_id):
     """Modify a prompt."""
-    data = request.get_json()
+    data = request.get_json() or {}
     modified_text = data.get('modified_prompt', '')
     
     for prompt in prompts_store:
@@ -210,6 +210,5 @@ def getLatest():
     }), 200
 
 # Vercel serverless function handler
-# For Vercel, we need to export the app directly
-# Vercel will handle the WSGI interface
-
+# For Vercel Python, we need to export the app
+# The @vercel/python builder will automatically wrap it
